@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASH APP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CASH APP</h1>
+            <nav>
+                <ul>
+                    <li><a href="#send">Send</a></li>
+                    <li><a href="#receive">Receive</a></li>
+                    <li><a href="#balance">Balance</a></li>
+                    <li><a href="#profile">Profile</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section id="send" class="active">
+                <h2>Send Money</h2>
+                <form id="sendForm">
+                    <input type="text" id="recipient" placeholder="Recipient's $Cashtag or phone" required>
+                    <input type="number" id="amount" placeholder="Amount" required>
+                    <textarea id="note" placeholder="Add a note (optional)"></textarea>
+                    <button type="submit">Send</button>
+                </form>
+            </section>
+
+            <section id="receive">
+                <h2>Receive Money</h2>
+                <p>Your $Cashtag: <span id="cashtag">@$username</span></p>
+                <div class="qr-code">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=$username" alt="QR Code">
+                </div>
+                <p>Share your $Cashtag or QR code to receive payments.</p>
+            </section>
+
+            <section id="balance">
+                <h2>Your Balance</h2>
+                <p class="balance-amount">$0.00</p>
+                <button id="refreshBalance">Refresh</button>
+            </section>
+
+            <section id="profile">
+                <h2>Profile</h2>
+                <form id="profileForm">
+                    <input type="text" id="fullName" placeholder="Full Name" required>
+                    <input type="email" id="email" placeholder="Email" required>
+                    <input type="text" id="phone" placeholder="Phone Number" required>
+                    <input type="text" id="cashtagInput" placeholder="$Cashtag" required>
+                    <button type="submit">Save</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 CASH APP. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
